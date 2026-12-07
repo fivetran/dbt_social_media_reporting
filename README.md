@@ -66,7 +66,7 @@ Each Quickstart transformation job run materializes the following model counts f
 To use this dbt package, you must have the following:
 
 - At least one Fivetran Social Media Reporting connection syncing data into your destination.
-- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination.
+- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination, or a Fivetran **Managed Data Lake Service (MDLS)** destination with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires dbt v2).
 
 **Connector**: Have at least one of the below supported Fivetran social media platform connections syncing data into your destination. This package currently supports:
 - [Facebook Pages](https://fivetran.com/docs/connectors/applications/facebook-pages)
@@ -91,7 +91,7 @@ Include the following github package version in your `packages.yml`
 ```yaml
 packages:
   - package: fivetran/social_media_reporting
-    version: [">=1.7.0", "<1.8.0"] # we recommend using ranges to capture non-breaking changes automatically
+    version: [">=1.8.0", "<1.9.0"] # we recommend using ranges to capture non-breaking changes automatically
 ```
 Do NOT include the upstream social media packages in this file. The transformation package itself has a dependency on it and will install the upstream packages as well.
 
